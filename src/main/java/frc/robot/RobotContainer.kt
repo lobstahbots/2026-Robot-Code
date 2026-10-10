@@ -253,6 +253,7 @@ class RobotContainer {
 
     fun configureButtonBindings() {
         Controllers.driver.LBButton.whileTrue(intake.spin())
+        Controllers.driver.RBButton.whileTrue(intake.unspin())
 
         //Shoot
         Controllers.driver.RTButton.onTrue(shooter.operate {
@@ -271,10 +272,9 @@ class RobotContainer {
         Controllers.driver.LTButton.onTrue(shooter.operate {
             ShotData.getShotData(1.3)
         })
-        Controllers.driver.RTButton.or { DriverStation.isAutonomousEnabled() }.or(Controllers.driver.RBButton)
+        Controllers.driver.RTButton.or { DriverStation.isAutonomousEnabled() }
             .or(Controllers.driver.LTButton).and(shooter.atSpeed).whileTrue(indexer.spindex())
         Controllers.driver.RTButton.onFalse(indexer.feed().withTimeout(1.0).andThen(shooter.idle()))
-        Controllers.driver.RBButton.onFalse(indexer.feed().withTimeout(1.0).andThen(shooter.idle()))
         Controllers.driver.LTButton.onFalse(indexer.feed().withTimeout(1.0).andThen(shooter.idle()))
 
         //Operator Test
@@ -282,14 +282,15 @@ class RobotContainer {
         Controllers.driver.AButton.onTrue(intake.stow())
 
         Controllers.operator.LBButton.whileTrue(intake.spin())
+        Controllers.operator.RBButton.whileTrue(intake.unspin())
+
 
         Controllers.operator.LTButton.onTrue(shooter.operate {
             ShotData.getShotData(1.3)
         })
-        Controllers.operator.RTButton.or(Controllers.operator.RBButton)
+        Controllers.operator.RTButton
             .or(Controllers.operator.LTButton).and(shooter.atSpeed).whileTrue(indexer.spindex())
         Controllers.operator.RTButton.onFalse(indexer.feed().withTimeout(1.0).andThen(shooter.idle()))
-        Controllers.operator.RBButton.onFalse(indexer.feed().withTimeout(1.0).andThen(shooter.idle()))
         Controllers.operator.LTButton.onFalse(indexer.feed().withTimeout(1.0).andThen(shooter.idle()))
 
         //Operator Test
@@ -334,7 +335,8 @@ class RobotContainer {
 //            listOf(AutoQuestion.makeQuestion("Which Side?", listOf("left"))),
 //            autoFactory.call { side -> autoFactory.swipe(side) })
         autoChooser.addRoutine(
-            "Zero shooter", listOf()) { shooter.zero() }
+            "Zero shooter", listOf()
+        ) { shooter.zero() }
         autoChooser.addRoutine(
             "Shoot against hub", listOf()
         ) { shooter.zero().andThen(shooter.operate { ShotData.getShotData(1.2) }.withTimeout(7.0)) }
