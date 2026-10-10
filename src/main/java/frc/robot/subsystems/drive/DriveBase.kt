@@ -196,7 +196,7 @@ class DriveBase(
         cameras.forEach { camera ->
             camera.periodic()
             val estimatedPose = camera.getEstimatedPose(pose)
-            if (estimatedPose.pose != null && (!hasSeenTag || getDistBetweenPoses(
+            if (estimatedPose.pose != null && camera.name != "rightCenter" && (!hasSeenTag || getDistBetweenPoses(
                     estimatedPose.pose, pose
                 ) <= 8) && abs(
                     estimatedPose.pose.z
