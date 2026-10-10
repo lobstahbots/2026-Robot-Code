@@ -56,35 +56,36 @@ data class ShotData(val flywheelVelocity: AngularVelocity, val hoodPosition: Rot
         )
 
         init {
+            shotMap.put(1.meters, ShotData(3575.rpm, Rotation2d.fromDegrees(22.0), 1.second))
             shotMap.put(
-                1.35.meters, ShotData(3350.rpm, Rotation2d.fromDegrees(20.0), 1.second)
+                1.35.meters, ShotData(3575.rpm, Rotation2d.fromDegrees(24.0), 1.second)
             )
             shotMap.put(
-                1.6.meters, ShotData(3550.rpm, Rotation2d.fromDegrees(24.0), 1.second)
+                1.6.meters, ShotData(3650.rpm, Rotation2d.fromDegrees(28.0), 1.second)
             )
             shotMap.put(
-                1.95.meters, ShotData(3650.rpm, Rotation2d.fromDegrees(29.0), 1.second)
+                1.95.meters, ShotData(3800.rpm, Rotation2d.fromDegrees(32.0), 1.second)
             )
             shotMap.put(
-                2.5.meters, ShotData(3750.rpm, Rotation2d.fromDegrees(33.0), 1.second)
+                2.5.meters, ShotData(3950.rpm, Rotation2d.fromDegrees(34.0), 1.second)
             )
             shotMap.put(
-                2.92.meters, ShotData(3925.rpm, Rotation2d.fromDegrees(36.0), 1.second)
+                2.92.meters, ShotData(4075.rpm, Rotation2d.fromDegrees(37.5), 1.second)
             )
             shotMap.put(
-                3.35.meters, ShotData(3950.rpm, Rotation2d.fromDegrees(40.0), 1.second)
+                3.35.meters, ShotData(4125.rpm, Rotation2d.fromDegrees(43.0), 1.second)
             )
             shotMap.put(
-                3.95.meters, ShotData(4000.rpm, Rotation2d.fromDegrees(43.0), 1.second)
+                3.95.meters, ShotData(4200.rpm, Rotation2d.fromDegrees(48.0), 1.second)
             )
             shotMap.put(
-                4.58.meters, ShotData(4050.rpm, Rotation2d.fromDegrees(46.0), 1.second)
+                4.58.meters, ShotData(4050.rpm, Rotation2d.fromDegrees(51.0), 1.second)
             )
             shotMap.put(
-                4.91.meters, ShotData(4100.rpm, Rotation2d.fromDegrees(46.5), 1.second)
+                4.91.meters, ShotData(4125.rpm, Rotation2d.fromDegrees(53.0), 1.second)
             )
             shotMap.put(
-                5.40.meters, ShotData(4125.rpm, Rotation2d.fromDegrees(47.5), 1.second)
+                5.40.meters, ShotData(4225.rpm, Rotation2d.fromDegrees(56.0), 1.second)
             )
         }
 
@@ -106,22 +107,22 @@ data class ShotData(val flywheelVelocity: AngularVelocity, val hoodPosition: Rot
                 0.00.meters.plus(ADD), ShotData(3100.rpm, Rotation2d.fromDegrees(46.0), 1.second)
             )
             passMap.put(
-                1.00.meters.plus(ADD), ShotData(3300.rpm, Rotation2d.fromDegrees(46.0), 1.second)
+                1.00.meters.plus(ADD), ShotData(3400.rpm, Rotation2d.fromDegrees(46.0), 1.second)
             )
             passMap.put(
-                2.04.meters.plus(ADD), ShotData(3500.rpm, Rotation2d.fromDegrees(46.0), 1.second)
+                2.04.meters.plus(ADD), ShotData(3600.rpm, Rotation2d.fromDegrees(46.0), 1.second)
             )
             passMap.put(
-                2.73.meters.plus(ADD), ShotData(3650.rpm, Rotation2d.fromDegrees(48.0), 1.second)
+                2.73.meters.plus(ADD), ShotData(3750.rpm, Rotation2d.fromDegrees(48.0), 1.second)
             )
             passMap.put(
-                3.63.meters.plus(ADD), ShotData(3850.rpm, Rotation2d.fromDegrees(48.0), 1.second)
+                3.63.meters.plus(ADD), ShotData(3950.rpm, Rotation2d.fromDegrees(48.0), 1.second)
             )
             passMap.put(
-                4.67.meters.plus(ADD), ShotData(4000.rpm, Rotation2d.fromDegrees(48.0), 1.second)
+                4.67.meters.plus(ADD), ShotData(4100.rpm, Rotation2d.fromDegrees(48.0), 1.second)
             )
             passMap.put(
-                6.meters.plus(ADD), ShotData(4500.rpm, Rotation2d.fromDegrees(50.0), 1.second)
+                6.meters.plus(ADD), ShotData(4600.rpm, Rotation2d.fromDegrees(50.0), 1.second)
             )
         }
 

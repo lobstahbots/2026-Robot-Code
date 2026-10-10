@@ -269,9 +269,7 @@ class RobotContainer {
             )
         )
         Controllers.driver.LTButton.onTrue(shooter.operate {
-            ShotData(
-                4000.rpm, Rotation2d.fromDegrees(48.0), 1.second
-            )
+            ShotData.getShotData(1.3)
         })
         Controllers.driver.RTButton.or { DriverStation.isAutonomousEnabled() }.or(Controllers.driver.RBButton)
             .or(Controllers.driver.LTButton).and(shooter.atSpeed).whileTrue(indexer.spindex())
@@ -282,8 +280,21 @@ class RobotContainer {
         //Operator Test
         Controllers.driver.YButton.onTrue(intake.deploy())
         Controllers.driver.AButton.onTrue(intake.stow())
-        Controllers.operator.leftPaddle.whileTrue(intake.spin())
-        Controllers.operator.RBButton.whileTrue(indexer.spindex())
+
+        Controllers.operator.LBButton.whileTrue(intake.spin())
+
+        Controllers.operator.LTButton.onTrue(shooter.operate {
+            ShotData.getShotData(1.3)
+        })
+        Controllers.operator.RTButton.or(Controllers.operator.RBButton)
+            .or(Controllers.operator.LTButton).and(shooter.atSpeed).whileTrue(indexer.spindex())
+        Controllers.operator.RTButton.onFalse(indexer.feed().withTimeout(1.0).andThen(shooter.idle()))
+        Controllers.operator.RBButton.onFalse(indexer.feed().withTimeout(1.0).andThen(shooter.idle()))
+        Controllers.operator.LTButton.onFalse(indexer.feed().withTimeout(1.0).andThen(shooter.idle()))
+
+        //Operator Test
+        Controllers.operator.YButton.onTrue(intake.deploy())
+        Controllers.operator.AButton.onTrue(intake.stow())
     }
 
     val operatorConnected: Boolean
@@ -293,40 +304,44 @@ class RobotContainer {
         get() = Controllers.driver.isConnected
 
     fun smartDashSetup() {
-        autoChooser.addRoutine("Leave", listOf()) { autoFactory.leaveAuto }
+//        autoChooser.addRoutine("Leave", listOf()) { autoFactory.leaveAuto }
 
-        autoChooser.addRoutine(
-            "Characterize", listOf(
-                AutoQuestion("Which Subsystem?", mapOf("DriveBase" to driveBase)), AutoQuestion(
-                    "Which Routine", mapOf(
-                        "Quasistatic Forward" to
-                                AutoFactory.CharacterizationRoutine.QUASISTATIC_FORWARD,
-                        "Quasistatic Backward" to
-                                AutoFactory.CharacterizationRoutine.QUASISTATIC_BACKWARD,
-                        "Dynamic Forward" to
-                                AutoFactory.CharacterizationRoutine.DYNAMIC_FORWARD,
-                        "Dynamic Backward" to
-                                AutoFactory.CharacterizationRoutine.DYNAMIC_BACKWARD
-                    )
-                )
-            )
-        ) { autoFactory.characterizationRoutine }
+//        autoChooser.addRoutine(
+//            "Characterize", listOf(
+//                AutoQuestion("Which Subsystem?", mapOf("DriveBase" to driveBase)), AutoQuestion(
+//                    "Which Routine", mapOf(
+//                        "Quasistatic Forward" to
+//                                AutoFactory.CharacterizationRoutine.QUASISTATIC_FORWARD,
+//                        "Quasistatic Backward" to
+//                                AutoFactory.CharacterizationRoutine.QUASISTATIC_BACKWARD,
+//                        "Dynamic Forward" to
+//                                AutoFactory.CharacterizationRoutine.DYNAMIC_FORWARD,
+//                        "Dynamic Backward" to
+//                                AutoFactory.CharacterizationRoutine.DYNAMIC_BACKWARD
+//                    )
+//                )
+//            )
+//        ) { autoFactory.characterizationRoutine }
 
-        autoChooser.addRoutine(
-            "Disrupt", listOf(
-                AutoQuestion.makeQuestion(
-                    "Which Side", listOf("left", "right")
-                )
-            ), autoFactory.call { side -> autoFactory.disrupt(side) })
-        autoChooser.addRoutine(
-            "Double Swipe",
-            listOf(AutoQuestion.makeQuestion("Which Side?", listOf("left"))),
-            autoFactory.call { side -> autoFactory.swipe(side) })
+//        autoChooser.addRoutine(
+//            "Disrupt", listOf(
+//                AutoQuestion.makeQuestion(
+//                    "Which Side", listOf("left", "right")
+//                )
+//            ), autoFactory.call { side -> autoFactory.disrupt(side) })
+//        autoChooser.addRoutine(
+//            "Double Swipe",
+//            listOf(AutoQuestion.makeQuestion("Which Side?", listOf("left"))),
+//            autoFactory.call { side -> autoFactory.swipe(side) })
         autoChooser.addRoutine(
             "Zero shooter", listOf()) { shooter.zero() }
         autoChooser.addRoutine(
-            "Shoot", listOf()
-        ) { shooter.zero().andThen(shooter.operate { ShotData.getShotData(1.0) }) }
+            "Shoot against hub", listOf()
+        ) { shooter.zero().andThen(shooter.operate { ShotData.getShotData(1.2) }.withTimeout(7.0)) }
+        autoChooser.addRoutine("Shoot anywhere", listOf()) {
+
+            shooter.zero().andThen(shooter.operate { ShotData.getShotData(driveBase.pose) }.withTimeout(7.0))
+        }
     }
 
     fun displaySimField() {

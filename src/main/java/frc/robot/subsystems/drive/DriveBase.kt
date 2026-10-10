@@ -345,7 +345,7 @@ class DriveBase(
             val targetPose =
                 mirrorTranslation2d(FieldConstants.Hub.innerCenterPoint.toTranslation2d())
             val targetAngle =
-                targetPose.minus(pose.translation - Translation2d(6.inch, 12.inch).rotateBy(pose.rotation)).angle
+                targetPose.minus(pose.translation).angle
             omega = thetaController.calculate(
                 pose.rotation.plus(Rotation2d.kCCW_Pi_2).radians, targetAngle.radians
             )
