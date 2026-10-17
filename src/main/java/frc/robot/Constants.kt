@@ -277,7 +277,7 @@ object Constants {
         val COMP_CAMERA_TRANSFORMS: Map<String, Transform3d> = mapOf(
             "left" to Transform3d(
                 (-9.528).inches, 11.430.inches, 20.584.inches, Rotation3d(
-                    0.degrees, 20.degrees, 0.degrees
+                    0.degrees, -20.degrees, 0.degrees
                 ).rotateBy(
                     Rotation3d(
                         0.degrees, 0.degrees, 185.degrees
@@ -285,7 +285,7 @@ object Constants {
                 )
             ), "leftcenter" to Transform3d(
                 (-7.793).inches, 14.500.inches, 20.580.inches, Rotation3d(
-                    0.degrees, 20.degrees, 0.degrees
+                    0.degrees, -20.degrees, 0.degrees
                 ).rotateBy(
                     Rotation3d(
                         0.degrees, 0.degrees, 120.degrees
@@ -293,7 +293,7 @@ object Constants {
                 )
             ), "rightcenter" to Transform3d(
                 (-1.788).inches, 14.722.inches, 20.583.inches, Rotation3d(
-                    0.degrees, 20.degrees, 0.degrees
+                    0.degrees, -20.degrees, 0.degrees
                 ).rotateBy(
                     Rotation3d(
                         0.degrees, 0.degrees, 60.degrees
@@ -301,7 +301,7 @@ object Constants {
                 )
             ), "right" to Transform3d(
                 (-0.134).inches, 11.563.inches, 20.578.inches, Rotation3d(
-                    0.degrees, 20.degrees, 0.degrees
+                    0.degrees, -20.degrees, 0.degrees
                 ).rotateBy(
                     Rotation3d(
                         0.degrees, 0.degrees, (-5).degrees
