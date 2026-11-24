@@ -406,7 +406,7 @@ object Constants {
         const val FLYWHEEL_MAX_ACCELERATION = 8000.0
         val FLYWHEEL_CURRENT_LIMIT = 60.amps
 
-        val TOLERANCE = 400.rpm
+        val TOLERANCE = 200.rpm
     }
 
     object DriverAssistConstants {

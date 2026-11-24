@@ -1,6 +1,7 @@
 package frc.robot.subsystems.shooter
 
 import com.lobstahbots.units.*
+import edu.wpi.first.math.filter.Debouncer
 import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.units.measure.AngularVelocity
 import edu.wpi.first.wpilibj2.command.Command
@@ -21,7 +22,7 @@ class Shooter(val io: ShooterIO) : SubsystemBase() {
         inputs.flywheelVelocity.isNear(setpoint, ShooterConstants.TOLERANCE) && !setpoint.isNear(
             zero, ShooterConstants.TOLERANCE
         )
-    }.debounce(0.1)
+    }.debounce(0.3).debounce(0.1, Debouncer.DebounceType.kFalling)
 
     /**
      * Get the hood position of this shooter.

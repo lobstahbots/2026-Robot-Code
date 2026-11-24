@@ -70,19 +70,19 @@ data class ShotData(val flywheelVelocity: AngularVelocity, val hoodPosition: Rot
                 2.5.meters, ShotData(3950.rpm, Rotation2d.fromDegrees(34.0), 1.second)
             )
             shotMap.put(
-                2.92.meters, ShotData(4075.rpm, Rotation2d.fromDegrees(37.5), 1.second)
+                2.92.meters, ShotData(4025.rpm, Rotation2d.fromDegrees(37.0), 1.second)
             )
             shotMap.put(
-                3.35.meters, ShotData(4125.rpm, Rotation2d.fromDegrees(43.0), 1.second)
+                3.35.meters, ShotData(4100.rpm, Rotation2d.fromDegrees(41.0), 1.second)
             )
             shotMap.put(
-                3.95.meters, ShotData(4200.rpm, Rotation2d.fromDegrees(48.0), 1.second)
+                3.95.meters, ShotData(4150.rpm, Rotation2d.fromDegrees(46.0), 1.second)
             )
             shotMap.put(
-                4.58.meters, ShotData(4050.rpm, Rotation2d.fromDegrees(51.0), 1.second)
+                4.58.meters, ShotData(4250.rpm, Rotation2d.fromDegrees(51.0), 1.second)
             )
             shotMap.put(
-                4.91.meters, ShotData(4125.rpm, Rotation2d.fromDegrees(53.0), 1.second)
+                4.91.meters, ShotData(4325.rpm, Rotation2d.fromDegrees(53.0), 1.second)
             )
             shotMap.put(
                 5.40.meters, ShotData(4225.rpm, Rotation2d.fromDegrees(56.0), 1.second)

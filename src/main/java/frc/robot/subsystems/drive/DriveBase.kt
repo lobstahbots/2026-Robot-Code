@@ -1,5 +1,6 @@
 package frc.robot.subsystems.drive
 
+import com.lobstahbots.units.degrees
 import com.lobstahbots.units.inch
 import com.revrobotics.spark.config.SparkBaseConfig
 import edu.wpi.first.math.MathUtil
@@ -15,6 +16,7 @@ import edu.wpi.first.wpilibj.Timer
 import edu.wpi.first.wpilibj.smartdashboard.Field2d
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard
 import edu.wpi.first.wpilibj2.command.Command
+import edu.wpi.first.wpilibj2.command.button.Trigger
 import frc.robot.Constants.DriveConstants
 import frc.robot.Constants.RobotConstants
 import frc.robot.Constants.IOConstants
@@ -78,6 +80,8 @@ class DriveBase(
         DriveConstants.ROTATION_PID_CONSTANTS.kD
     )
     private val field = Field2d()
+
+    val onTarget = Trigger({ abs(thetaController.error) < 5.degrees.baseUnitMagnitude() })
 
     init {
         SmartDashboard.putData("Field", field)
@@ -200,8 +204,7 @@ class DriveBase(
                     estimatedPose.pose, pose
                 ) <= 8) && abs(
                     estimatedPose.pose.z
-                ) < 0.3
-            ) {
+                ) < 0.3) {
                 if (!hasSeenTag) {
                     pose = estimatedPose.pose.toPose2d()
                     hasSeenTag = true
@@ -296,8 +299,7 @@ class DriveBase(
         )
 
     }).until { xController.atSetpoint() && yController.atSetpoint() && thetaController.atSetpoint() }.andThen(stop())
-        .beforeStarting({ LEDs.instance?.aligning = true })
-        .finallyDo { _ -> LEDs.instance?.aligning = false }
+        .beforeStarting({ LEDs.instance?.aligning = true }).finallyDo { _ -> LEDs.instance?.aligning = false }
 
 
     /**
@@ -335,17 +337,13 @@ class DriveBase(
         // Calculate new linear velocity
         val linearVelocity = Pose2d(Translation2d(), linearDirection).transformBy(
             Transform2d(
-                linearMagnitude,
-                0.0,
-                Rotation2d()
+                linearMagnitude, 0.0, Rotation2d()
             )
         ).translation
 
         if (assist && mirrorPose2d(pose).x < FieldConstants.LinesVertical.neutralZoneNear) {
-            val targetPose =
-                mirrorTranslation2d(FieldConstants.Hub.innerCenterPoint.toTranslation2d())
             val targetAngle =
-                targetPose.minus(pose.translation).angle
+                mirrorTranslation2d(FieldConstants.Hub.innerCenterPoint.toTranslation2d()).minus(pose.translation).angle
             omega = thetaController.calculate(
                 pose.rotation.plus(Rotation2d.kCCW_Pi_2).radians, targetAngle.radians
             )

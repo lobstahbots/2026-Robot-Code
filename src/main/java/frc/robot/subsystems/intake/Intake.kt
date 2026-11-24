@@ -46,11 +46,11 @@ class Intake
     }
 
     fun spin(): Command {
-        return runEnd({ io.setRollerSpeed(1.0) }, io::stopRollerMotor)
+        return runEnd({ io.setRollerSpeed(0.7) }, io::stopRollerMotor)
     }
 
     fun unspin(): Command {
-        return runEnd({ io.setRollerSpeed(-1.0) }, io::stopRollerMotor)
+        return runEnd({ io.setRollerSpeed(-0.2) }, io::stopRollerMotor)
     }
 
     private fun setPosition(setpoint: Rotation2d): Command {

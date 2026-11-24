@@ -272,8 +272,8 @@ class RobotContainer {
         Controllers.driver.LTButton.onTrue(shooter.operate {
             ShotData.getShotData(1.3)
         })
-        Controllers.driver.RTButton.or { DriverStation.isAutonomousEnabled() }
-            .or(Controllers.driver.LTButton).and(shooter.atSpeed).whileTrue(indexer.spindex())
+        Controllers.driver.LTButton.or { DriverStation.isAutonomousEnabled() }.and(shooter.atSpeed).whileTrue(indexer.spindex())
+        Controllers.driver.RTButton.and(shooter.atSpeed).and(driveBase.onTarget).whileTrue(indexer.spindex())
         Controllers.driver.RTButton.onFalse(indexer.feed().withTimeout(1.0).andThen(shooter.idle()))
         Controllers.driver.LTButton.onFalse(indexer.feed().withTimeout(1.0).andThen(shooter.idle()))
 
@@ -288,9 +288,7 @@ class RobotContainer {
         Controllers.operator.LTButton.onTrue(shooter.operate {
             ShotData.getShotData(1.3)
         })
-        Controllers.operator.RTButton
-            .or(Controllers.operator.LTButton).and(shooter.atSpeed).whileTrue(indexer.spindex())
-        Controllers.operator.RTButton.onFalse(indexer.feed().withTimeout(1.0).andThen(shooter.idle()))
+        Controllers.operator.LTButton.and(shooter.atSpeed).whileTrue(indexer.spindex())
         Controllers.operator.LTButton.onFalse(indexer.feed().withTimeout(1.0).andThen(shooter.idle()))
 
         //Operator Test
