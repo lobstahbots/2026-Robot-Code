@@ -109,6 +109,24 @@ class RobotContainer {
             intake = Intake(object : IntakeIO {})
             indexer = Indexer(object : IndexerIO {})
             shooter = Shooter(object : ShooterIO {})
+        } else if (robot == RobotType.OFFSEASON && mode == RobotMode.REAL) {
+            val frontLeft = SwerveModuleIOThrifty(10, 11, 10, 0.0, false)
+            val frontRight = SwerveModuleIOThrifty(12, 13, 12, 0.0, false)
+            val backLeft = SwerveModuleIOThrifty(14, 15, 14, 0.0, false)
+            val backRight = SwerveModuleIOThrifty(16, 17, 16, 0.0, false)
+            val cameras = emptyList<Camera>()
+            intake = Intake(object : IntakeIO {})
+            indexer = Indexer(object : IndexerIO {})
+            shooter = Shooter(object : ShooterIO {})
+            driveBase = DriveBase(
+                GyroIOCanandgyro(RobotConstants.GYRO_ID),
+                cameras,
+                frontLeft,
+                frontRight,
+                backLeft,
+                backRight,
+                false
+            )
         } else if (robot == RobotType.COMP && mode == RobotMode.REAL) {
             val frontLeft = SwerveModuleIOTalonFX(
                 DriveConstants.FrontLeftModuleConstants.moduleID,
@@ -272,7 +290,8 @@ class RobotContainer {
         Controllers.driver.LTButton.onTrue(shooter.operate {
             ShotData.getShotData(1.3)
         })
-        Controllers.driver.LTButton.or { DriverStation.isAutonomousEnabled() }.and(shooter.atSpeed).whileTrue(indexer.spindex())
+        Controllers.driver.LTButton.or { DriverStation.isAutonomousEnabled() }.and(shooter.atSpeed)
+            .whileTrue(indexer.spindex())
         Controllers.driver.RTButton.and(shooter.atSpeed).and(driveBase.onTarget).whileTrue(indexer.spindex())
         Controllers.driver.RTButton.onFalse(indexer.feed().withTimeout(1.0).andThen(shooter.idle()))
         Controllers.driver.LTButton.onFalse(indexer.feed().withTimeout(1.0).andThen(shooter.idle()))
