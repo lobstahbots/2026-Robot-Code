@@ -54,7 +54,7 @@ object Constants {
     else RobotMode.REAL
 
     enum class RobotType {
-        WAFFLE, COMP, SIM_BASIC, SIM_ADVANCED
+        WAFFLE, COMP, OFFSEASON, SIM_BASIC, SIM_ADVANCED
     }
 
     enum class RobotMode {
@@ -103,18 +103,17 @@ object Constants {
     }
 
     object RobotConstants {
-        val WHEELBASE = 24.inches
-        val TRACK_WIDTH = 30.inches
-        val EDGE_TO_MODULE_CENTER = 1.75.inches
+        val WHEELBASE = if (robot == RobotType.OFFSEASON) 28.inches else 24.inches
+        val TRACK_WIDTH = if (robot == RobotType.OFFSEASON) 28.inches else 30.inches
+        val EDGE_TO_MODULE_CENTER = if (robot == RobotType.OFFSEASON) 2.5.inches else 1.75.inches
 
         // Distance from robot center to module center
         val RADIUS =
             sqrt(((WHEELBASE / 2.0 - EDGE_TO_MODULE_CENTER).let { it * it } + (TRACK_WIDTH / 2.0 - EDGE_TO_MODULE_CENTER).let { it * it }).baseUnitMagnitude()).meters
-        val WHEEL_DIAMETER = 3.inches
-        const val DRIVE_GEAR_RATIO = 5.08
-        const val ANGLE_GEAR_RATIO = 9424.0 / 203.0
-        val MAX_DRIVE_SPEED = 5.23.metersPerSecond // from https://www.reca.lc/drive
-        val WEIGHT = 150.pounds
+        val WHEEL_DIAMETER = if (robot == RobotType.OFFSEASON) 4.inches else 3.inches
+        val DRIVE_GEAR_RATIO = if (robot == RobotType.OFFSEASON) 5.54 else 5.08
+        val MAX_DRIVE_SPEED = if (robot == RobotType.OFFSEASON) 18.9.feetPerSecond else 5.23.metersPerSecond // from https://www.reca.lc/drive
+        val WEIGHT = if (robot == RobotType.OFFSEASON) 50.pounds else 150.pounds
         val MOI = 6.kilogramSquareMeters
 
         const val GYRO_ID: Int = 0
@@ -124,7 +123,6 @@ object Constants {
         const val MAX_ACCELERATION = 45.0
         const val MAX_DRIVE_SPEED = 100.0
         const val MAX_ANGULAR_SPEED = 50.0
-        const val SLOWDOWN_PERCENT = 0.5
         val DRIVE_MOTOR_CURRENT_LIMIT = 40.amps
         val ANGLE_MOTOR_CURRENT_LIMIT = 20.amps
         val MODULE_LOCATIONS = arrayOf(
@@ -225,8 +223,8 @@ object Constants {
         const val KA = 0.1
         const val KV = 0.1
 
-        const val DRIVING_ENCODER_POSITION_CONVERSION_FACTOR = 1 / RobotConstants.DRIVE_GEAR_RATIO
-        const val DRIVING_ENCODER_VELOCITY_CONVERSION_FACTOR = (DRIVING_ENCODER_POSITION_CONVERSION_FACTOR / 60.0)
+        val DRIVING_ENCODER_POSITION_CONVERSION_FACTOR = 1 / RobotConstants.DRIVE_GEAR_RATIO
+        val DRIVING_ENCODER_VELOCITY_CONVERSION_FACTOR = (DRIVING_ENCODER_POSITION_CONVERSION_FACTOR / 60.0)
         const val TURNING_ENCODER_POSITION_CONVERSION_FACTOR = (2 * Math.PI)
         const val TURNING_ENCODER_VELOCITY_CONVERSION_FACTOR = (TURNING_ENCODER_POSITION_CONVERSION_FACTOR / 60.0)
 
@@ -253,8 +251,6 @@ object Constants {
         const val REPLAY_LOG_PATH: String = "akit_25-05-19_16-17-20.wpilog"
 
         val SWERVE_CHANNELS: IntArray = intArrayOf(1, 2, 3, 4, 5, 6, 7, 8)
-        val ELEVATOR_CHANNELS: IntArray = intArrayOf(9, 10)
-        const val PIVOT_CHANNEL: Int = 11
 
         const val VISION_SIM: Boolean = true
     }
