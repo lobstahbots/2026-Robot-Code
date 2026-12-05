@@ -3,7 +3,6 @@
 // the WPILib BSD license file in the root directory of this project.
 package frc.robot
 
-import com.lobstahbots.units.*
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode
 import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.math.geometry.Pose3d
@@ -12,6 +11,18 @@ import edu.wpi.first.wpilibj.DriverStation
 import edu.wpi.first.wpilibj.DriverStation.Alliance
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.Commands
+import frc.robot.Constants.DriveConstants
+import frc.robot.Constants.IOConstants.ControllerIOConstants
+import frc.robot.Constants.IndexerConstants
+import frc.robot.Constants.IntakeConstants
+import frc.robot.Constants.RobotConstants
+import frc.robot.Constants.RobotMode
+import frc.robot.Constants.RobotType
+import frc.robot.Constants.ShooterConstants
+import frc.robot.Constants.SimConstants
+import frc.robot.Constants.VisionConstants
+import frc.robot.Constants.mode
+import frc.robot.Constants.robot
 import frc.robot.subsystems.drive.*
 import frc.robot.subsystems.indexer.Indexer
 import frc.robot.subsystems.indexer.IndexerIO
@@ -19,7 +30,7 @@ import frc.robot.subsystems.indexer.IndexerIOSparkMax
 import frc.robot.subsystems.intake.Intake
 import frc.robot.subsystems.intake.IntakeIO
 import frc.robot.subsystems.intake.IntakeIOSimBasic
-import frc.robot.subsystems.intake.IntakeIOSparkMax
+import frc.robot.subsystems.intake.IntakeIOTalonFX
 import frc.robot.subsystems.shooter.Shooter
 import frc.robot.subsystems.shooter.ShooterIO
 import frc.robot.subsystems.shooter.ShooterIOSparkMax
@@ -28,26 +39,12 @@ import frc.robot.subsystems.vision.CameraIOPhoton
 import frc.robot.subsystems.vision.CameraIOSim
 import frc.robot.subsystems.vision.CameraIOSim.Companion.addSimPose
 import frc.robot.util.auto.AutonSelector
-import frc.robot.util.auto.AutonSelector.AutoQuestion
 import frc.robot.util.led.LEDs
 import frc.robot.util.math.ShotData
 import frc.robot.util.trajectory.mirrorPose2d
 import org.ironmaple.simulation.SimulatedArena
 import org.ironmaple.simulation.drivesims.SwerveDriveSimulation
 import org.littletonrobotics.junction.Logger
-import frc.robot.Constants.DriveConstants
-import frc.robot.Constants.robot
-import frc.robot.Constants.mode
-import frc.robot.Constants.VisionConstants
-import frc.robot.Constants.RobotType
-import frc.robot.Constants.RobotMode
-import frc.robot.Constants.IntakeConstants
-import frc.robot.Constants.IndexerConstants
-import frc.robot.Constants.ShooterConstants
-import frc.robot.Constants.IOConstants.ControllerIOConstants
-import frc.robot.Constants.SimConstants
-import frc.robot.Constants.RobotConstants
-import frc.robot.subsystems.intake.IntakeIOTalonFX
 
 class RobotContainer {
     private val leds: LEDs = LEDs()
