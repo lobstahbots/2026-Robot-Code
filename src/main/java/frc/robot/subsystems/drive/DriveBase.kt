@@ -1,7 +1,6 @@
 package frc.robot.subsystems.drive
 
-import com.lobstahbots.units.degrees
-import com.lobstahbots.units.inch
+import com.lobstahbots.units.*
 import com.revrobotics.spark.config.SparkBaseConfig
 import edu.wpi.first.math.MathUtil
 import edu.wpi.first.math.controller.PIDController
@@ -18,9 +17,9 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.button.Trigger
 import frc.robot.Constants.DriveConstants
-import frc.robot.Constants.RobotConstants
 import frc.robot.Constants.IOConstants
 import frc.robot.Constants.IOConstants.ControllerIOConstants
+import frc.robot.Constants.RobotConstants
 import frc.robot.FieldConstants
 import frc.robot.subsystems.vision.Camera
 import frc.robot.util.led.LEDs
@@ -120,7 +119,7 @@ class DriveBase(
         get() = modules.sortedBy { it.moduleID }.map { it.state }.toTypedArray()
         set(desiredStates) {
             val optimizedStates = arrayOfNulls<SwerveModuleState>(4)
-
+            Logger.recordOutput("SwerveStates/Desired", *desiredStates)
 
             // SwerveDriveKinematics.desaturateWheelSpeeds(
             // desiredStates, DriveConstants.MAX_DRIVE_SPEED);
@@ -130,7 +129,6 @@ class DriveBase(
                 )
             }
             // swerveSetpoint.moduleStates = optimizedStates
-            Logger.recordOutput("SwerveStates/Desired", *desiredStates)
             Logger.recordOutput("SwerveStates/Optimized", *optimizedStates)
         }
 
@@ -148,8 +146,8 @@ class DriveBase(
     var robotRelativeSpeeds: ChassisSpeeds
         get() = DriveConstants.KINEMATICS.toChassisSpeeds(*states)
         set(chassisSpeeds) {
+            Logger.recordOutput("Drive/ChassisSpeeds", robotRelativeSpeeds)
             val desiredStates = DriveConstants.KINEMATICS.toSwerveModuleStates(chassisSpeeds)
-            Logger.recordOutput("Unoptimized:", *desiredStates)
             SwerveDriveKinematics.desaturateWheelSpeeds(desiredStates, DriveConstants.MAX_DRIVE_SPEED)
             states = desiredStates
         }
