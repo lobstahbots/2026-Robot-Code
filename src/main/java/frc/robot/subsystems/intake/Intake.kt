@@ -42,7 +42,7 @@ class Intake
         io.updateInputs(inputs)
         Logger.processInputs("Intake", inputs)
         arm2d.setAngle(this.position)
-        Logger.recordOutput("IntakeMech2d", mech2d)
+        Logger.recordOutput("Intake/Mech2d", mech2d)
     }
 
     fun spin(): Command {

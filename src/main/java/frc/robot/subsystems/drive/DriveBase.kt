@@ -194,7 +194,7 @@ class DriveBase(
 
         swerveOdometry.updateWithTime(Timer.getFPGATimestamp(), gyroInputs.yawPosition, positions)
         visionlessOdometry.updateWithTime(Timer.getFPGATimestamp(), gyroInputs.yawPosition, positions)
-        Logger.recordOutput("Has seen tag", hasSeenTag)
+        Logger.recordOutput("Vision/HasSeenTag", hasSeenTag)
         cameras.forEach { camera ->
             camera.periodic()
             val estimatedPose = camera.getEstimatedPose(pose)
@@ -284,7 +284,7 @@ class DriveBase(
         yController.reset()
         thetaController.reset()
         val targetPose = targetPoseSupplier.get()
-        Logger.recordOutput("AutoAlignTargetPose", targetPose)
+        Logger.recordOutput("Drive/AutoAlignTargetPose", targetPose)
         xController.setSetpoint(targetPose.x)
         yController.setSetpoint(targetPose.y)
         thetaController.setSetpoint(targetPose.rotation.radians)

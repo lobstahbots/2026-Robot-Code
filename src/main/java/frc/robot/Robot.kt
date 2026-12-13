@@ -4,18 +4,25 @@
 package frc.robot
 
 import com.pathplanner.lib.pathfinding.Pathfinding
+import com.pathplanner.lib.util.PathPlannerLogging
 import com.reduxrobotics.canand.CanandEventLoop
-import edu.wpi.first.wpilibj.*
+import edu.wpi.first.math.Pair
+import edu.wpi.first.math.geometry.Pose2d
+import edu.wpi.first.math.geometry.Translation2d
+import edu.wpi.first.wpilibj.Alert
 import edu.wpi.first.wpilibj.Alert.AlertType
+import edu.wpi.first.wpilibj.Filesystem
+import edu.wpi.first.wpilibj.PowerDistribution
+import edu.wpi.first.wpilibj.RobotController
 import edu.wpi.first.wpilibj.simulation.BatterySim
 import edu.wpi.first.wpilibj.simulation.RoboRioSim
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.CommandScheduler
 import frc.robot.Constants.SimConstants
 import frc.robot.Constants.mode
+import frc.robot.lib.BLine.FollowPath
 import frc.robot.subsystems.vision.CameraIOSim.Companion.periodic
 import org.ironmaple.simulation.SimulatedArena
-import org.littletonrobotics.conduit.ConduitApi
 import org.littletonrobotics.junction.LogFileUtil
 import org.littletonrobotics.junction.LoggedRobot
 import org.littletonrobotics.junction.Logger
@@ -24,6 +31,8 @@ import org.littletonrobotics.junction.wpilog.WPILOGReader
 import org.littletonrobotics.junction.wpilog.WPILOGWriter
 import org.littletonrobotics.urcl.URCL
 import java.io.File
+import java.util.function.Consumer
+
 
 /**
  * The VM is configured to automatically run this class, and to call the
@@ -75,7 +84,38 @@ class Robot : LoggedRobot() {
                 Logger.addDataReceiver(NT4Publisher())
             }
         }
-        DataLogManager.start()
+
+        PathPlannerLogging.setLogCurrentPoseCallback { pose ->
+            Logger.recordOutput("PathPlanner/CurrentPose", pose)
+        }
+        PathPlannerLogging.setLogTargetPoseCallback { pose ->
+            Logger.recordOutput("PathPlanner/TargetPose", pose)
+        }
+        PathPlannerLogging.setLogActivePathCallback { path ->
+            Logger.recordOutput("PathPlanner/ActivePath", *path.toTypedArray())
+        }
+
+        FollowPath.setDoubleLoggingConsumer {
+            Logger.recordOutput(
+                it.first, it.second
+            )
+        }
+        FollowPath.setBooleanLoggingConsumer {
+            Logger.recordOutput(
+                it.first, it.second
+            )
+        }
+        FollowPath.setPoseLoggingConsumer {
+            Logger.recordOutput(
+                it.first, it.second
+            )
+        }
+        FollowPath.setTranslationListLoggingConsumer {
+            Logger.recordOutput(
+                it.first, *it.second
+            )
+        }
+
         Logger.start()
 
         robotContainer = RobotContainer()
@@ -106,8 +146,6 @@ class Robot : LoggedRobot() {
 
 
         robotContainer?.periodic()
-
-        Logger.recordOutput("conduit total thing", ConduitApi.getInstance().pdpTotalCurrent)
     }
 
     /** This function is called once each time the robot enters Disabled mode.  */
